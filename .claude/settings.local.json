@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(/Applications/Cursor.app/Contents/Resources/app/bin/cursor --version)",
+      "Bash(/Applications/Cursor.app/Contents/Resources/app/bin/cursor *)",
+      "Bash(ssh *)",
+      "Bash(git init *)",
+      "Bash(git add *)",
+      "Bash(git commit *)"
+    ]
+  }
+}

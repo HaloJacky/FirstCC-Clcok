@@ -1,0 +1,322 @@
+/* ============================================
+   Pomodoro Timer — Styles
+   ============================================ */
+
+:root {
+  --color-work: #e74c3c;
+  --color-short-break: #2ecc71;
+  --color-long-break: #3498db;
+  --color-bg: #1a1a2e;
+  --color-surface: #16213e;
+  --color-text: #eee;
+  --color-text-dim: #888;
+  --color-ring-bg: rgba(255, 255, 255, 0.08);
+  --font-mono: 'SF Mono', 'Fira Code', 'Cascadia Code', monospace;
+  --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', sans-serif;
+  --transition-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-smooth: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: var(--color-bg);
+  color: var(--color-text);
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+  -webkit-user-select: none;
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+/* Drag region for window movement */
+.drag-region {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 38px;
+  -webkit-app-region: drag;
+  z-index: 10;
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  padding: 20px;
+  width: 100%;
+  max-width: 400px;
+  height: 100%;
+}
+
+/* ---- Top controls ---- */
+.top-controls {
+  position: absolute;
+  top: 12px;
+  right: 16px;
+  display: flex;
+  gap: 8px;
+  z-index: 20;
+  -webkit-app-region: no-drag;
+}
+
+.pin-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  border: none;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--color-text-dim);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition-fast);
+  -webkit-app-region: no-drag;
+}
+
+.pin-btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--color-text);
+}
+
+.pin-btn.active {
+  background: rgba(255, 255, 255, 0.18);
+  color: #f1c40f;
+}
+
+/* ---- Mode tabs ---- */
+.mode-tabs {
+  display: flex;
+  gap: 4px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  padding: 4px;
+  margin-top: 20px;
+}
+
+.mode-tab {
+  padding: 8px 18px;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--color-text-dim);
+  font-size: 13px;
+  font-weight: 600;
+  font-family: var(--font-sans);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  white-space: nowrap;
+}
+
+.mode-tab:hover {
+  color: var(--color-text);
+}
+
+.mode-tab.active[data-mode="work"] {
+  background: var(--color-work);
+  color: #fff;
+}
+
+.mode-tab.active[data-mode="shortBreak"] {
+  background: var(--color-short-break);
+  color: #fff;
+}
+
+.mode-tab.active[data-mode="longBreak"] {
+  background: var(--color-long-break);
+  color: #fff;
+}
+
+/* ---- Timer circle ---- */
+.timer-container {
+  position: relative;
+  width: 220px;
+  height: 220px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 8px 0;
+}
+
+.timer-ring {
+  position: absolute;
+  width: 220px;
+  height: 220px;
+  transform: rotate(-90deg);
+}
+
+.ring-bg {
+  stroke: var(--color-ring-bg);
+}
+
+.ring-progress {
+  stroke: var(--color-work);
+  stroke-dasharray: 552.92;
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 1s linear, stroke var(--transition-smooth);
+  filter: drop-shadow(0 0 6px rgba(231, 76, 60, 0.4));
+}
+
+.ring-progress.mode-shortBreak {
+  stroke: var(--color-short-break);
+  filter: drop-shadow(0 0 6px rgba(46, 204, 113, 0.4));
+}
+
+.ring-progress.mode-longBreak {
+  stroke: var(--color-long-break);
+  filter: drop-shadow(0 0 6px rgba(52, 152, 219, 0.4));
+}
+
+.ring-progress.paused {
+  animation: pulse-ring 2s ease-in-out infinite;
+}
+
+@keyframes pulse-ring {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+.timer-display {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  z-index: 1;
+}
+
+.timer-time {
+  font-family: var(--font-mono);
+  font-size: 48px;
+  font-weight: 700;
+  letter-spacing: -1px;
+  color: var(--color-text);
+  line-height: 1;
+}
+
+.timer-label {
+  font-size: 13px;
+  color: var(--color-text-dim);
+  font-weight: 500;
+  letter-spacing: 0.5px;
+}
+
+/* ---- Session counter ---- */
+.session-counter {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.session-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  transition: all var(--transition-smooth);
+}
+
+.session-dot.completed {
+  background: var(--color-work);
+  box-shadow: 0 0 6px rgba(231, 76, 60, 0.5);
+}
+
+/* ---- Controls ---- */
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.ctrl-btn {
+  border: none;
+  background: transparent;
+  color: var(--color-text-dim);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition-fast);
+  border-radius: 50%;
+}
+
+.ctrl-btn:hover {
+  color: var(--color-text);
+}
+
+.ctrl-btn:active {
+  transform: scale(0.92);
+}
+
+.ctrl-btn.reset-btn,
+.ctrl-btn.skip-btn {
+  width: 44px;
+  height: 44px;
+}
+
+.ctrl-btn.reset-btn:hover {
+  color: #f39c12;
+}
+
+.ctrl-btn.skip-btn:hover {
+  color: var(--color-long-break);
+}
+
+.ctrl-btn.play-btn {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--color-text);
+}
+
+.ctrl-btn.play-btn:hover {
+  background: rgba(255, 255, 255, 0.14);
+  transform: scale(1.05);
+}
+
+.ctrl-btn.play-btn:active {
+  transform: scale(0.95);
+}
+
+.ctrl-btn.play-btn.running {
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--color-text-dim);
+}
+
+.ctrl-btn.play-btn.running:hover {
+  color: var(--color-text);
+}
+
+/* ---- Notification toast (in-app fallback) ---- */
+.toast {
+  position: fixed;
+  top: 48px;
+  left: 50%;
+  transform: translateX(-50%) translateY(-120px);
+  background: var(--color-surface);
+  color: var(--color-text);
+  padding: 12px 24px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  z-index: 100;
+  transition: transform var(--transition-smooth);
+  pointer-events: none;
+}
+
+.toast.show {
+  transform: translateX(-50%) translateY(0);
+}
